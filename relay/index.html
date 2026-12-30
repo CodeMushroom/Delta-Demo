@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Relay · Delta Engine</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header><a href="../">△ DELTA</a> / ENGINE TESTS <span>02 &nbsp; EXECUTION</span></header>
+<h1>Relay</h1>
+<p>One camera path, four recorded Windows Vulkan runs. Compare frame delivery while 64 bodies interact, workers generate terrain and a cursor receives 120 updates per second.</p>
+<img src="relay.png" alt="Native Relay capture showing mountain pages above the collision simulation and four telemetry bars" width="960" height="540">
+<p><small>Separate native capture · Intel Iris Xe · 960 × 540</small></p>
+<nav><button id="a" aria-pressed="true">Standard load</button><button id="b" aria-pressed="false">Stress test</button></nav>
+<p id="explain"></p>
+<section id="tracks"></section>
+<table><thead><tr><th>Six-second run</th><th>Normal</th><th>Priority</th></tr></thead><tbody id="values"></tbody></table>
+<p>Each graph spans one trip. The dotted line marks 16.67 ms. Priority changes only the frame and synthetic input threads. A late sample may share a frame with newer input. Only the newest cursor position appears.</p>
+<details><summary>How to read the measurements</summary><p>The graphs show time between consecutive returns from the presentation API. Input delay starts at each scheduled deadline and ends when the API returns for that batch. Neither measurement includes the delay until pixels appear on a monitor. Detail is the average share of visible terrain width using detailed pages. Background load varies, and each condition was sampled once.</p><p>This viewer loads recorded data. Run Relay on Windows to measure your own machine.</p></details>
+</main><script src="relay.js"></script></html>

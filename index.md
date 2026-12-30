@@ -4,6 +4,10 @@ title: Delta Engine demos
 
 # Delta Engine demos
 
+## [Compare Relay under load](https://codemushroom.github.io/Delta-Demo/relay/)
+
+Switch between standard and stress runs. Inspect native Windows frame times, input delay and terrain streaming while physics runs independently. The browser displays recorded traces.
+
 ## [Inspect Travel frame times](https://codemushroom.github.io/Delta-Demo/travel/)
 
 Compare normal and prioritized frame delivery during native Vulkan streaming. Choose **Reverse order** and **Jump to slowest** to inspect individual frames. This viewer uses recorded Windows data.
