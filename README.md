@@ -1,5 +1,9 @@
 # Delta Engine demos
 
+## [Inspect Travel frame times](https://codemushroom.github.io/Delta-Demo/travel/)
+
+Compare normal and prioritized frame delivery during native Vulkan streaming. Choose **Reverse order** and **Jump to slowest** to inspect individual frames. This viewer uses recorded Windows data.
+
 ## [Open Vale · Live 3D editor](https://codemushroom.github.io/Delta-Demo/vale/)
 
 Select **Agents** and **Run both** to let Weather and Forestry edit one world. Try **Undo run**, then **Try conflict** to see two local workers compete over snow. No API keys required.

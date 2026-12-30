@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Travel · Delta frame inspector</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header><a href="../">△ DELTA</a> / ENGINE TESTS <span>01 &nbsp; STREAMING</span></header>
+<h1>Frame inspector</h1>
+<p>Recorded on Windows with Intel Iris Xe and Vulkan. Both runs stream the same terrain while the camera moves. Only the frame and cursor threads change priority. These are native captures, not timings from your browser.</p>
+<nav><button id="a" aria-pressed="true">First pair</button><button id="b" aria-pressed="false">Reverse order</button><button id="worst">Jump to slowest</button></nav>
+<section id="tracks"></section>
+<div id="seek"><label for="at">Frame <output id="number"></output> of 192</label><input type="range" id="at" min="0" max="191" value="0"></div>
+<table><thead><tr><th>Elapsed time</th><th>Normal</th><th>Priority</th></tr></thead><tbody id="values"></tbody></table>
+<p>Drag either graph or use the slider. The dotted line marks 16.67 ms, the interval for 60 FPS. Each graph shows 192 intervals from 193 offscreen frames. Peak input delay and coarse terrain cover the whole pass. The phase breakdown measures wall time, including any pauses imposed by the operating system.</p>
+<details><summary>What the test measures</summary><p>The frame loop requests a minimum 4 ms interval. Each read uses a worker, including one intentionally delayed page and one failed read. The renderer draws coarse geometry until the detailed page arrives. Every captured pixel passed the page and cursor checks.</p><p>Preparation includes polling the workers and queuing uploads. Draw includes encoding, a texture copy and submission. Pacing includes sleep and wake-up delay. Input is simulated and ends at submission. This experiment omits display latency. Shared machine load varies between runs.</p></details>
+</main><script src="trace.js"></script>
+</html>
