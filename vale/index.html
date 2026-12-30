@@ -7,9 +7,30 @@
 <link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><b>△ DELTA</b><span>Language Lab</span><small>RUST / WASM &nbsp; 0.1</small></header>
+<header><b>△ DELTA</b><span>Language Lab</span><small>RUST / WASM &nbsp; 0.2</small></header>
 <main>
 <aside>
+<nav aria-label="Workspace"><button class="on" aria-pressed="true" id="editMode">Editor</button><button aria-pressed="false" id="teamMode">Agents</button></nav>
+<div id="team" hidden>
+<section>
+<div class="row"><strong>Agent team</strong><button id="back" disabled>Undo run</button></div>
+<p>Two local, rule-based workers read the same world. Weather commits first. Both can change snow.</p>
+<div class="agent">
+<label for="weather">Weather <small>sun &middot; wind &middot; snow</small></label>
+<input id="weather" placeholder="Auto &middot; alternate dawn and dusk" maxlength="200" spellcheck="false">
+<output id="weatherResult">Ready</output>
+</div>
+<div class="agent">
+<label for="forestry">Forestry <small>trees &middot; snow</small></label>
+<input id="forestry" placeholder="Auto &middot; grow or thin the forest" maxlength="200" spellcheck="false">
+<output id="forestryResult">Ready</output>
+</div>
+<p>Leave blank for automatic edits or enter fields like <code>trees 240 snow 10</code>.</p>
+<div class="actions"><button id="run" class="on" disabled>Run both</button><button id="clash" disabled>Try conflict</button></div>
+<p id="summary" role="status">Run both to merge independent edits.</p>
+</section>
+</div>
+<div id="editorPanel">
 <section><div class="row"><strong>World source</strong><button id="reset">Reset</button></div>
 <textarea id="source" aria-label="World source" spellcheck="false" autocomplete="off" autocapitalize="off" disabled></textarea>
 <div class="row"><output id="message" role="status">Loading…</output><button id="undo" disabled>Undo</button></div>
@@ -19,7 +40,7 @@
 <p>Type ?sun to read the current value. Edit the returned patch or try a preset. Changes stay in this tab until reload.</p>
 <div id="examples"><button data-op="sun 18 snow 0">Sunset</button><button data-op="sun 9 snow 90 river 8">Frost</button><button data-op="sun 13 wave 7 24">Day cycle</button></div>
 </section>
-</aside>
+</div></aside>
 <article>
 <canvas aria-label="Live 3D valley"></canvas>
 <div id="controls"><button id="pause">Pause</button><button id="orbit">Orbit</button></div>

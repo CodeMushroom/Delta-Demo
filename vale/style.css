@@ -23,3 +23,14 @@ canvas{position:absolute;width:100%;height:100%}
 h1{font-size:clamp(36px,5vw,76px);font-weight:400;margin:0;letter-spacing:-.045em;overflow-wrap:anywhere}
 footer{position:absolute;bottom:0;width:100%;background:#0a1719;height:45px;padding:0 22px;letter-spacing:0}
 @media(max-width:740px){header{padding:0 12px}header small{font-size:10px}main{display:flex;flex-direction:column;height:auto}article{order:-1;height:45dvh;position:sticky;top:0;z-index:1}footer{padding:0 10px;font-size:11px}aside{overflow:visible}section{padding:14px}}
+nav,.actions,.agent label{display:flex;gap:8px}
+nav{padding:12px 20px;background:#0c1416;border-bottom:1px solid #324240}
+nav button,.actions button{flex:1}
+.agent{background:#162524;border:1px solid #354842;border-radius:10px;padding:12px;margin:12px 0}
+.agent label{align-items:center;justify-content:space-between;font-weight:600}
+.agent input{width:100%;margin:10px 0;font-size:14px}
+.agent input::placeholder{font:12px system-ui;color:#a4bcb4}
+.agent output{display:block;white-space:pre-wrap;line-height:1.6;overflow-wrap:anywhere}
+#summary{color:#b4f4d3}
+#summary.bad{color:#ffb499}
+@media(min-width:741px) and (max-height:780px){section{padding:12px 16px}textarea{height:210px;font-size:14px;line-height:1.5}}
