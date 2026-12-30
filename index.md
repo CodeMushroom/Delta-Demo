@@ -1,10 +1,18 @@
 ---
-title: Meridian | Delta Engine
+title: Delta Engine demos
 ---
 
-# Meridian 03.3
+# Delta Engine demos
 
-**Static preview** · Interactive testing is paused while we investigate a security alert on an earlier download. Leave previous downloads blocked.
+## [Open Vale · Live 3D editor](https://codemushroom.github.io/Delta-Demo/vale/)
+
+Change the tree count or river width in **World source**. Select **Frost** to see the landscape change, then **Undo** to restore it. Try **Day cycle** and **Orbit** together.
+
+The editor runs in your browser with WebGL 2. Your edits stay in the tab and reset on reload.
+
+## Meridian 03.3
+
+**Static preview** · Meridian testing is paused while we investigate a security alert on an earlier download. Leave previous downloads blocked.
 
 ![A machined plate with six colored geometry clusters around its central bore](meridian.jpg)
 

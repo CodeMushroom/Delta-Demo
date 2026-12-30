@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Vale · Delta Language Lab</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><b>△ DELTA</b><span>Language Lab</span><small>RUST / WASM &nbsp; 0.1</small></header>
+<main>
+<aside>
+<section><div class="row"><strong>World source</strong><button id="reset">Reset</button></div>
+<textarea id="source" aria-label="World source" spellcheck="false" autocomplete="off" autocapitalize="off" disabled></textarea>
+<div class="row"><output id="message" role="status">Loading…</output><button id="undo" disabled>Undo</button></div>
+</section>
+<section><strong>Live patch</strong>
+<form><input id="patch" aria-label="Revisioned patch" spellcheck="false" placeholder="@1 sun 18" required maxlength="2048"><button id="apply" disabled>Apply</button></form>
+<p>Type ?sun to read the current value. Edit the returned patch or try a preset. Changes stay in this tab until reload.</p>
+<div id="examples"><button data-op="sun 18 snow 0">Sunset</button><button data-op="sun 9 snow 90 river 8">Frost</button><button data-op="sun 13 wave 7 24">Day cycle</button></div>
+</section>
+</aside>
+<article>
+<canvas aria-label="Live 3D valley"></canvas>
+<div id="controls"><button id="pause">Pause</button><button id="orbit">Orbit</button></div>
+<div id="caption"><small>LIVE WORLD &nbsp; / &nbsp; <span id="rev"></span></small><h1 id="title">Vale</h1></div>
+<footer><span id="forest"></span><span id="sun"></span><span id="elapsed"></span></footer>
+</article>
+</main>
+<script type="module" src="app.js"></script>
+</body></html>
