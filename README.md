@@ -1,5 +1,9 @@
 # Delta Engine demos
 
+## [Fly through Relay Live](https://codemushroom.github.io/Delta-Demo/live/)
+
+Compare three ways to stream terrain in real time. Drag to look around. Turn on **Highlight fallback**, try **One per frame**, then **Load ahead** to see what changes. Requires WebGL 2 and WebAssembly.
+
 ## [Compare Relay under load](https://codemushroom.github.io/Delta-Demo/relay/)
 
 Switch between standard and stress runs. Inspect native Windows frame times, input delay and terrain streaming while physics runs independently. The browser displays recorded traces.

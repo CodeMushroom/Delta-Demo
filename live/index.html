@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relay Live · Delta Engine</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091016;color:#f2f4f1;font:15px system-ui,sans-serif}main{width:min(1180px,94%);margin:auto;padding:22px 0}
+header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:18px}b{font-weight:620}h1{font-size:clamp(19px,3vw,28px);letter-spacing:-1px;margin:0}em{color:#80ebcc;font-style:normal}small,label,.note{color:#aabac6;font-size:13px}
+.scene{position:relative;background:#172939;border-radius:14px;overflow:hidden}
+canvas{display:block;width:100%}#world{height:clamp(300px,54vh,620px);touch-action:pan-y;cursor:grab}
+#label,#tiles{position:absolute;left:18px;background:#08111aca;padding:9px 14px;border-radius:7px;font:12px ui-monospace,monospace;letter-spacing:1px;pointer-events:none}#label{top:18px}#tiles{bottom:18px;display:flex;gap:4px}i{height:10px;width:18px;border-radius:2px;background:#eaad63}i.ready{background:#80ebcc}
+button{border:1px solid #354755;color:#e3edf5;background:#14202b;padding:11px 15px;border-radius:8px;cursor:pointer;font:inherit}button[aria-pressed=true]{color:#061e18;background:#80ebcc;border-color:#80ebcc;font-weight:600}button:hover{border-color:white}
+nav{margin:16px 0 8px;gap:7px}nav label{margin-left:auto}input{accent-color:#80ebcc}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#23323d;border-radius:10px;overflow:hidden;margin:16px 0}
+.stats div{background:#111c25;padding:14px 18px}.stats b{display:block;font:500 clamp(20px,3vw,32px) ui-monospace,monospace;margin-top:6px}
+#plot{height:64px;background:#101c24;border-radius:6px}.note{line-height:1.5;margin:8px 0}.row{justify-content:space-between;margin:10px 0}
+@media(max-width:680px){.stats{grid-template-columns:1fr 1fr}.stats div{padding:10px}button{padding:10px;font-size:13px}nav label{margin-left:0}header{gap:8px}main{padding-top:12px}}
+</style></head>
+<body><main>
+<header><h1><em>△</em> Delta <small>/</small> Relay Live</h1><small>Terrain streaming · WebGL 2 + WebAssembly</small></header>
+<div class="scene"><canvas id="world" aria-label="Live mountain flyover"></canvas><div id="label" role="status">Preparing terrain…</div><div id="tiles" aria-label="Page residency"></div></div>
+<nav aria-label="Upload policy"><button data-mode="all">All at once</button><button data-mode="one">One per frame</button><button data-mode="early" aria-pressed="true">Load ahead</button><label><input id="debug" type="checkbox"> Highlight fallback</label></nav>
+<div class="note" id="explain"></div>
+<div class="stats"><div><small>Frame interval · p95</small><b id="time">—</b></div><div><small>Full-detail pages</small><b id="detail">—</b></div><div><small>Fallback · last cut</small><b id="fallback">—</b></div><div><small>Peak detail upload</small><b id="peak">—</b></div></div>
+<div class="row"><small>Last 180 frames · amber above 16.67 ms</small><small id="status"></small></div>
+<canvas id="plot" aria-label="Browser animation frame intervals"></canvas>
+<div class="row"><div class="row"><button id="pause">Pause</button><button id="next">Next valley →</button></div><small>Drag the terrain to look around</small></div>
+<p class="note">Try <b>One per frame</b> with fallback highlighted, then <b>Load ahead</b>. Every cut replaces eight terrain pages. Amber tiles use a low-resolution mesh. A worker generates terrain locally. Peak bytes count full-detail uploads per frame after startup. Frame intervals come from Chrome animation callbacks and include browser scheduling. They cannot measure when the monitor displays a frame.</p>
+</main><script src="main.js"></script></body></html>
