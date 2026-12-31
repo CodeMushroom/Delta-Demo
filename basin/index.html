@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Basin · Delta Engine</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#182421 url(basin.jpg) center/cover fixed;color:#fff;font:14px system-ui;overflow:hidden}
+canvas{width:100%;height:100%;position:fixed;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,footer{position:fixed;width:100%;padding:clamp(15px,3vw,42px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{top:0;background:linear-gradient(#081614b8,transparent);pointer-events:none;align-items:flex-start;justify-content:space-between;text-shadow:0 1px 3px #0008}
+small{letter-spacing:.23em;font-size:10px;font-weight:650}h1{font:normal clamp(34px,5vw,66px) Georgia;margin:2px 0}
+footer{bottom:0;background:linear-gradient(transparent,#031312cf);gap:8px}
+a,button,label,output{font:inherit;color:inherit;padding:11px 16px;border-radius:24px;border:1px solid #efffff45;background:#10201ed9;text-decoration:none}
+a,button{cursor:pointer}button:hover,a:hover{background:#304b40}button:first-child{background:#daf6be;color:#142815;font-weight:600}
+label{display:flex;align-items:center;gap:9px}input{accent-color:#ccf6ac;width:100px;margin:0}
+output{font:12px monospace;white-space:pre-line;line-height:1.6;border-radius:12px}
+aside{width:100%;margin-top:5px;font-size:12px;text-shadow:0 1px 2px #000}
+@media(max-width:650px){header,footer{gap:6px}a,button,label,output{padding:9px;font-size:11px}input{width:65px}aside{font-size:11px}}
+</style>
+<canvas aria-label="Interactive forest"></canvas>
+<header><div><small>DELTA &nbsp; / &nbsp; FIELD TEST</small><h1>Basin</h1>1,000,000 trees &nbsp; · &nbsp; 25 km²</div><output>Loading forest…</output></header>
+<footer><button id="fly">Fly</button><button id="view">Next view</button><label>Wind <input type="range" min="0" max="100" value="46" id="wind"><span id="amount">46%</span></label><a href="basin.jpg" target="_blank" rel="noopener">Offline render ↗</a>
+<aside>Drag to look · Scroll to move · WASD to fly · Q/E for altitude · R to reset &nbsp; / &nbsp; WebGL 2 · 3D crowns · Branch meshes within 83 m</aside></footer>
+<script type="module" src="basin.js"></script></html>
