@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 36'%3E%3Cpath fill='%2359cda8' d='M20 0 40 35H0l4-7h24L16 7zM13 12l7 12H6z'/%3E%3C/svg%3E">
 <title>Strata · Delta Engine</title><style>
 *{box-sizing:border-box}body{margin:0;text-shadow:0 1px 5px #041016,0 1px 12px #041016;background:#0b1117;color:#f4f5f2;font:14px system-ui,sans-serif;overflow:hidden;user-select:none}
 canvas#scene{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#scene:active{cursor:grabbing}
@@ -15,6 +16,7 @@ button:hover{border-color:#b6f4dc}button[aria-pressed=true],#cut{background:#99f
 #hint{position:fixed;top:calc(4vh + 8px);left:50%;pointer-events:none;white-space:nowrap;color:#9eabb5;font-size:11px;letter-spacing:.12em;transform:translateX(-50%)}#view{color:#9ff6d4}#auto{min-width:62px}
 @media(max-width:940px){#hint{display:none}}
 @media(max-width:760px){header{top:3vh}.details{top:10vh}.brand{font-size:16px}.pair{gap:10px}.number{font-size:15px}#desc,small,.eyebrow{font-size:10px}#hint{display:none}footer{bottom:3vh;display:block}#info{text-align:left;margin-bottom:10px}.controls{justify-content:flex-start}button{font-size:12px;padding:12px}.controls button{gap:4px}#grid{height:24px;width:138px}#cache{margin-bottom:14px}h1{font-size:34px}#info{position:absolute;right:0;top:0;max-width:45%;text-align:right}#info small{line-height:1.6}}
+@media(max-width:360px){.controls{gap:4px}button{padding:10px 8px;font-size:11px}}
 @media(max-height:520px){#desc,#hint,#info,#grid{display:none}h1{font-size:25px}.details{top:16vh}footer{display:flex}button{padding:9px}}
 </style></head>
 <body><canvas id="scene" aria-label="Rotating mineral sculptures. Drag to rotate, scroll or pinch to zoom."></canvas>
