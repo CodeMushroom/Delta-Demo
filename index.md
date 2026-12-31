@@ -4,6 +4,10 @@ title: Delta Engine demos
 
 # Delta Engine demos
 
+## [Inspect a part in Parallax](https://codemushroom.github.io/Delta-Demo/parallax/)
+
+Orbit a 3D plate alongside its dimensioned top view. Change the bore, undo an edit and click either view to locate the same point in both. Requires WebGL 2 and WebAssembly.
+
 ## [Fly through Relay Live](https://codemushroom.github.io/Delta-Demo/live/)
 
 Compare three ways to stream terrain in real time. Drag to look around. Turn on **Highlight fallback**, try **One per frame**, then **Load ahead** to see what changes. Requires WebGL 2 and WebAssembly.

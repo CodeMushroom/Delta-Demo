@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Parallax · Delta Engine</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101216;color:#f3f4f7;font:15px system-ui,sans-serif;--accent:#ffac71;--mute:#abb3bd}
+main{width:min(94%,1520px);margin:auto;padding:22px 0 30px}header,.row,nav,.controls,.title,footer{display:flex;align-items:center;gap:12px}header{border-bottom:1px solid #33373d;padding-bottom:20px;letter-spacing:.17em;font-size:13px;font-weight:700}
+svg{display:block}.end{margin-left:auto}.tiny,footer,.tag,output{font:12px ui-monospace,Consolas,monospace;letter-spacing:.05em;color:var(--mute)}.tiny,.tag{text-transform:uppercase}.light{color:#8ce2b6}
+.title{margin:24px 0 22px;flex-wrap:wrap}h1{font-size:clamp(30px,3vw,48px);margin:0;letter-spacing:-.05em;font-weight:560}p{margin:4px 0 0;color:var(--mute)}button{border:1px solid #41464d;background:#20242a;color:inherit;font:inherit;border-radius:7px;padding:10px 15px;cursor:pointer}button:hover:enabled{border-color:var(--accent)}button:disabled{opacity:.42;cursor:default}button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#181716;font-weight:650}
+.views{display:grid;grid-template-columns:1.32fr 1fr;gap:12px}.pane{isolation:isolate;position:relative;border:1px solid #38404c;border-radius:12px;overflow:hidden;height:clamp(360px,55vh,780px);background:radial-gradient(ellipse at 52% 40%,#3b424e,#20242c 62%,#191d23)}
+.pane:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#b9cbdd30 .8px,transparent 1px) center/22px 22px}
+.cad{background:#12283b}.cad:before{background:linear-gradient(#759bb81b 1px,transparent 1px),linear-gradient(90deg,#759bb81b 1px,transparent 1px);background-size:22px 22px;background-position:center}
+.tag,.hint{pointer-events:none;position:absolute;left:20px;top:18px;color:#edf2fb;z-index:1}.tag b{color:var(--accent);margin-right:9px}.cad .tag b{color:#87d6ff}.hint{top:auto;bottom:16px;font-size:13px;color:#ccd4dd}canvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:none}#game{cursor:grab;filter:drop-shadow(0 24px 17px #04070d80)}#game:active{cursor:grabbing}
+.marker{position:absolute;pointer-events:none;border:2px solid #15191d;background:#ccff64;width:13px;height:13px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 5px #dcff683b}
+.controls{margin:16px 0;padding:18px 22px;background:#1b1e23;border:1px solid #343941;border-radius:12px;gap:4vw;flex-wrap:wrap}.controls .row{gap:6px}.controls .tiny{display:block;margin-bottom:8px}.metric{font-size:22px;font-variant-numeric:tabular-nums}small{font-size:14px;color:var(--mute)}footer{flex-wrap:wrap}#read{color:#d4edbd}
+@media(max-width:850px){.views{grid-template-columns:1fr}.pane{height:clamp(270px,74vw,400px)}main{padding:14px 0}.title{margin:13px 0}.title nav{margin:0;gap:6px}.controls{padding:14px;gap:16px;justify-content:space-between}.controls>div:first-child{width:100%}button{padding:8px 12px}.metric{font-size:17px}.tag,.hint{left:12px}.tag{top:12px}.hint{bottom:10px}header{padding-bottom:12px}p{font-size:14px}footer .end{margin:0}.tiny{font-size:11px}}
+</style></head>
+<body><main><header><svg width="30" height="27" viewBox="0 0 30 27"><path fill="#ffac71" d="M15 0L30 26H0L12 6L15 11L9 21H21L12 5Z"/></svg>DELTA ENGINE<span class="end tiny light" id="state">Loading…</span></header>
+<div class="title"><div><h1>Parallax</h1><p>One part, two views. Change the bore or click the plate to probe a point.</p></div>
+<nav class="end"><button id="undo" disabled>↶ Undo</button><button id="redo" disabled>↷ Redo</button><button id="reset">Reset view</button></nav></div>
+<div class="views">
+<section class="pane"><span class="tag"><b>01</b>Perspective</span><canvas id="game" aria-label="Orbiting 3D plate"></canvas><span class="hint">Drag to orbit · Scroll to zoom</span><i hidden class="marker"></i></section>
+<section class="pane cad"><span class="tag"><b>02</b>Orthographic · mm</span><canvas id="cad" aria-label="Dimensioned CAD top view"></canvas><span class="hint">Top view · Scale in millimeters</span><i hidden class="marker"></i></section>
+</div>
+<div class="controls"><div><span class="tiny">Bore diameter</span><div class="row" id="sizes"><button>Ø 10 mm</button><button>Ø 24 mm</button><button>Ø 40 mm</button></div></div>
+<div><span class="tiny">Plate size</span><div class="metric">100 × 60 × 10 <small>mm</small></div></div>
+<div><span class="tiny">Solid volume</span><div class="metric"><span id="volume"></span> <small>cm³</small></div></div>
+<div><span class="tiny">Revision</span><div class="metric" id="rev">0</div></div></div>
+<footer><output id="read">Click either view to inspect XYZ</output><span class="end">RUST / WASM &nbsp; · &nbsp; WEBGL 2</span></footer>
+</main><script src="app.js"></script></body></html>
