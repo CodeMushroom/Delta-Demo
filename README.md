@@ -16,22 +16,3 @@ Compare three ways to stream terrain in real time. Drag to look around. Turn on 
 
 Switch between standard and stress runs. Inspect native Windows frame times, input delay and terrain streaming while physics runs independently. The browser displays recorded traces.
 
-## [Inspect Travel frame times](https://codemushroom.github.io/Delta-Demo/travel/)
-
-Compare normal and prioritized frame delivery during native Vulkan streaming. Choose **Reverse order** and **Jump to slowest** to inspect individual frames. This viewer uses recorded Windows data.
-
-## [Open Vale · Live 3D editor](https://codemushroom.github.io/Delta-Demo/vale/)
-
-Select **Agents** and **Run both** to let Weather and Forestry edit one world. Try **Undo run**, then **Try conflict** to see two local workers compete over snow. No API keys required.
-
-Change the tree count or river width in **World source**. Select **Frost** to see the landscape change, then **Undo** to restore it. Try **Day cycle** and **Orbit** together.
-
-The editor runs in your browser with WebGL 2. Your edits stay in the tab and reset on reload.
-
-## Meridian 03.3
-
-![Meridian GPU cluster preview](meridian.jpg)
-
-This screenshot shows the six clusters selected for the plate. The GPU submitted 288 of the 1,536 full-detail triangles in this view.
-
-Meridian testing is paused pending review of a security alert on an earlier download. Leave previous downloads blocked.
