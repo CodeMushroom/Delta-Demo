@@ -1,5 +1,9 @@
 # Delta Engine demos
 
+## [Explore Strata](https://codemushroom.github.io/Delta-Demo/strata/)
+
+Rotate three mineral sculptures, zoom in and try **Tile grid** and **Cut camera**. Watch 184 GPU slots serve two procedural 4K materials. This WebGL 2 demo generates tiles on demand. FPS measures the browser on your device.
+
 ## [Fly through Basin](https://codemushroom.github.io/Delta-Demo/basin/)
 
 Explore one million trees on 25 km² of hills. Change the wind, fly over the canopy or choose **Next view**. The WebGL 2 demo uses 3D branch meshes nearby and simplified crowns farther away. **Offline render** opens the separate Cycles reference.

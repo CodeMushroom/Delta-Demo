@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Strata · Delta Engine</title><style>
+*{box-sizing:border-box}body{margin:0;text-shadow:0 1px 5px #041016,0 1px 12px #041016;background:#0b1117;color:#f4f5f2;font:14px system-ui,sans-serif;overflow:hidden;user-select:none}
+canvas#scene{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}#scene:active{cursor:grabbing}
+header,footer,.controls,.brand,button,.pair{display:flex;align-items:center;gap:12px}header,footer{position:fixed;left:4vw;right:4vw;justify-content:space-between;pointer-events:none}header{top:4vh}footer{bottom:5vh;align-items:flex-end}
+a,button{pointer-events:auto;color:inherit;text-decoration:none}a:hover{color:#94ffe1}
+.brand{font-weight:650;font-size:18px;letter-spacing:-.6px}.brand svg{width:30px;fill:#95f3cf}
+small,.eyebrow,.number,output{font:12px ui-monospace,Consolas,monospace;letter-spacing:.07em}small,.eyebrow{color:#afbbc5;font-size:11px;text-transform:uppercase}
+h1{font-size:clamp(38px,5vw,74px);letter-spacing:-.06em;margin:6px 0 10px;font-weight:500;line-height:1}
+#desc{color:#c1cdd3;font-size:13px;margin:0}
+.controls{pointer-events:auto;gap:7px;flex-wrap:wrap;justify-content:flex-end}button{border:1px solid #ffffff30;background:#111a23d9;backdrop-filter:blur(16px);font:550 14px system-ui;padding:13px 18px;border-radius:28px;cursor:pointer;gap:8px}
+button:hover{border-color:#b6f4dc}button[aria-pressed=true],#cut{background:#99f4cf;color:#142f28}button:focus-visible{outline:2px solid white;outline-offset:3px}
+#cut:hover{background:#c7ffe7}.pair{gap:22px}.number{font-size:20px}#fps{color:#9dfbd4}#grid{width:184px;height:40px;margin-top:9px;display:block}#info{text-align:right;margin-bottom:20px}.details{position:fixed;top:13vh;left:4vw;pointer-events:none}#msg{position:fixed;inset:45% 10% auto;text-align:center;color:#fff;font-size:18px}
+#hint{position:fixed;top:calc(4vh + 8px);left:50%;pointer-events:none;white-space:nowrap;color:#9eabb5;font-size:11px;letter-spacing:.12em;transform:translateX(-50%)}#view{color:#9ff6d4}#auto{min-width:62px}
+@media(max-width:940px){#hint{display:none}}
+@media(max-width:760px){header{top:3vh}.details{top:10vh}.brand{font-size:16px}.pair{gap:10px}.number{font-size:15px}#desc,small,.eyebrow{font-size:10px}#hint{display:none}footer{bottom:3vh;display:block}#info{text-align:left;margin-bottom:10px}.controls{justify-content:flex-start}button{font-size:12px;padding:12px}.controls button{gap:4px}#grid{height:24px;width:138px}#cache{margin-bottom:14px}h1{font-size:34px}#info{position:absolute;right:0;top:0;max-width:45%;text-align:right}#info small{line-height:1.6}}
+@media(max-height:520px){#desc,#hint,#info,#grid{display:none}h1{font-size:25px}.details{top:16vh}footer{display:flex}button{padding:9px}}
+</style></head>
+<body><canvas id="scene" aria-label="Rotating mineral sculptures. Drag to rotate, scroll or pinch to zoom."></canvas>
+<header><a class="brand" href="../"><svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 0 40 35H0l4-7h24L16 7zM13 12l7 12H6z"/></svg>Delta Engine</a><div class="pair"><div><span class="number" id="fps">–</span> <small>FPS</small></div><div><span class="number" id="res">–</span> <small>px</small></div></div></header>
+<div class="details"><div class="eyebrow">WebGL 2 &nbsp; / &nbsp; Virtual textures</div><h1>Strata</h1><p id="desc">Drag to rotate · Scroll or pinch to zoom</p></div>
+<div id="hint">TWO 4K MATERIALS &nbsp; / &nbsp; 2,744 VIRTUAL TILES</div>
+<footer><div id="cache"><small>GPU cache &nbsp; <output id="count"></output></small><canvas id="grid" width="184" height="40"></canvas><small id="evict"></small></div>
+<div><div id="info"><small id="view"></small><br><small>Live browser rendering</small></div>
+<div class="controls"><button id="pause" aria-pressed="false">Pause</button><button id="tiles" aria-pressed="false">Tile grid</button><button id="auto" aria-pressed="false">Auto</button><button id="cut">Cut camera &nbsp; →</button></div></div></footer>
+<div id="msg" role="status">Preparing the first view…</div><script src="strata.js"></script></body></html>
