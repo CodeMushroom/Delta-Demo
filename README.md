@@ -1,5 +1,9 @@
 # Delta Engine demos
 
+## [Play Cascade](https://codemushroom.github.io/Delta-Demo/cascade/)
+
+Walk through a mountain valley as Terrayn’s forager. Choose **Explore**, then use **WASD**, **Shift** to run and the mouse to look around. Aim down at nearby soil and **left-click** to dig. Scroll to zoom, **M** toggles audio and **Esc** releases the mouse. Desktop WebGL 2 and WebAssembly required. Refresh to reset the terrain.
+
 ## [Play Ridge](https://codemushroom.github.io/Delta-Demo/ridge/)
 
 Jump across five platforms to reach the gold goal. Use WASD or the arrow keys and Space, or try touch controls. Choose **Watch run** for a guided replay and **Sound off** to enable spatial effects. The Blood simulation runs locally in WebAssembly.
