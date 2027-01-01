@@ -6,7 +6,7 @@ title: Delta Engine demos
 
 ## [Play Terrayn - First Light](https://codemushroom.github.io/Delta-Demo/first-light/)
 
-Explore a river valley in Thornplate armor. Choose **Explore**, move with **WASD**, hold **Shift** to run, look with the mouse and click to dig. Press **V** to switch views, **T** to change the light and **B** to benchmark. Requires desktop WebGL 2 and WebAssembly. The first load is about 38 MB.
+Explore a river valley in Thornplate armor. Choose **Explore**, move with **WASD**, hold **Shift** to run, look with the mouse and click to dig. Press **V** to switch views, **T** to change the light and **B** to benchmark. On phones, tap **Explore**, move with the left stick, drag to look, tap nearby soil to dig and pinch to zoom. Tap **Sprint** to toggle running. Requires WebGL 2 and WebAssembly. The first load is about 38 MB.
 
 ## [Play Cascade](https://codemushroom.github.io/Delta-Demo/cascade/)
 
