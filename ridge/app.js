@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s),canvas=$('canvas'),message=$('#message');
 async function start(){
   const read=async f=>{const r=await fetch(f);if(!r.ok)throw Error(f+' unavailable');return r.arrayBuffer()};
-  const [module,scene,mesh]=await Promise.all(['ridge.wasm','Ridge.json','Ridge.glb'].map(read));
+  const [module,scene,mesh]=await Promise.all(['ridge.wasm?v=66','Ridge.json','Ridge.glb'].map(read));
   const {instance}=await WebAssembly.instantiate(module),d=instance.exports;
   d.__wasm_call_ctors();
   const alloc=n=>d.blood_alloc(n,16);
@@ -23,7 +23,7 @@ async function start(){
   const scale=gl.getUniformLocation(program,'scale');
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,73728*4,gl.DYNAMIC_DRAW);
   for(let i=0;i<2;i++){gl.vertexAttribPointer(i,3,gl.FLOAT,false,24,12*i);gl.enableVertexAttribArray(i)}
-  $('#sound').onclick=async()=>{
+  async function toggleSound(){
     ctx??=new AudioContext();await ctx.resume();muted=!muted;
     $('#sound').textContent=muted?'Sound off':'Sound on'
   };
@@ -51,7 +51,63 @@ async function start(){
     game=d.alder_index_runner_import(...args);if(!game)throw Error('Course failed to load');
     $('#watch').textContent=auto?'Play yourself':'Watch run';message.textContent=''
   }
-  $('#watch').onclick=()=>reset(!auto);$('#reset').onclick=()=>reset();
+  const nav=$('nav'),buttons=[...nav.querySelectorAll('button')];
+  const ui=d.alder_index_ridge_ui_open(),boxes=alloc(48);
+  if(!ui||!boxes)throw Error('Controls failed to initialize');
+  let rev=0n;
+  const route=(kind,id=0,x=0,y=0)=>d.alder_index_ridge_ui_event(ui,rev,kind,id,x,y);
+  const perform=id=>{
+    if(id===1)toggleSound();
+    if(id===2)reset();
+    if(id===3)reset(!auto);
+  };
+  function layout(){
+    route(4);
+    const width=Math.floor(nav.getBoundingClientRect().width);
+    rev=d.alder_index_ridge_ui_flow(ui,width,boxes,12);
+    nav.style.visibility=rev?'visible':'hidden';
+    if(!rev)return;
+    const rect=new Uint32Array(d.memory.buffer,boxes,12);
+    buttons.forEach((b,i)=>{
+      const [x,y,r,bottom]=rect.subarray(4*i,4*i+4);
+      Object.assign(b.style,{left:x+'px',top:y+'px',width:(r-x)+'px',height:(bottom-y)+'px'});
+    });
+    nav.style.height=rect[11]+'px';
+    nav.dataset.revision=String(rev);
+  }
+  let width=0;
+  new ResizeObserver(()=>{
+    const next=nav.clientWidth;
+    if(next!==width){width=next;layout()}
+  }).observe(nav);
+  layout();
+  function point(e,kind){
+    const r=nav.getBoundingClientRect();
+    return route(kind,e.pointerId,Math.floor(e.clientX-r.left),Math.floor(e.clientY-r.top));
+  }
+  buttons.forEach((b,i)=>{
+    const id=i+1;
+    b.onpointerdown=e=>{
+      if(e.button!==0)return;
+      e.preventDefault();
+      if(point(e,1)===id)b.setPointerCapture(e.pointerId);
+      else route(3,e.pointerId)
+    };
+    b.onpointerup=e=>perform(point(e,2));
+    b.onpointercancel=b.onlostpointercapture=e=>route(3,e.pointerId);
+    b.onkeydown=e=>{
+      if(e.code!=='Space'&&e.code!=='Enter')return;
+      e.preventDefault();e.stopPropagation();
+      if(!e.repeat)route(5,id)
+    };
+    b.onkeyup=e=>{
+      if(e.code!=='Space'&&e.code!=='Enter')return;
+      e.preventDefault();perform(route(6,id))
+    };
+    b.onblur=()=>route(4);
+    b.onclick=e=>{if(e.detail===0){route(5,id);perform(route(6,id))}};
+  });
+  addEventListener('blur',()=>route(4));
   function press(id,bit){if(auto)reset();held.set(id,bit);taps|=bit}
   const codes={KeyW:4,KeyS:8,KeyD:1,KeyA:2,ArrowUp:4,ArrowDown:8,ArrowRight:1,ArrowLeft:2,Space:16};
   addEventListener('keydown',e=>{

@@ -11,10 +11,13 @@ button,kbd{color:inherit;border:1px solid #ffffff38;border-radius:9px;padding:10
 canvas{position:relative;width:100%;height:clamp(340px,60vh,720px);display:block;touch-action:none}svg{position:absolute;width:100%;height:100%}.line{position:absolute;top:16px;left:16px;right:16px;pointer-events:none}.line span{background:#0b1a25de;color:white;padding:9px 14px;border-radius:20px;font-weight:600;font-size:13px}#message{position:absolute;bottom:5%;width:100%;text-align:center;color:#fff0ba;font-size:20px;font-weight:bold;text-shadow:0 2px 4px #102638;pointer-events:none}
 footer{margin:22px 0;color:#b8d1d9;font-size:14px}#pad{display:none;justify-content:space-between;margin-top:14px}#pad button{font-size:22px;min-width:54px}#pad #jump{padding:20px 30px;color:#ffe4a4}#arrows{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}#arrows button:first-child{grid-column:2}#arrows button:nth-child(2){grid-column:1}
 @media(pointer:coarse),(max-width:800px){#pad{display:flex}footer div{display:none}header{margin-bottom:12px}button{padding:10px}canvas{height:48svh;min-height:220px}nav{gap:6px}.line{top:8px;left:8px;right:8px}.line span{font-size:11px;padding:7px 9px}}
+nav{display:block;position:relative;width:min(352px,100%);height:48px}nav button{position:absolute;padding:0 4px}nav button:focus-visible{outline:3px solid #ffe4a4;outline-offset:2px}
+@media(max-width:390px){nav button{font-size:13px}}
+main{padding-top:max(clamp(12px,3vw,42px),env(safe-area-inset-top));padding-bottom:max(clamp(12px,3vw,42px),env(safe-area-inset-bottom));padding-left:max(clamp(12px,3vw,42px),env(safe-area-inset-left));padding-right:max(clamp(12px,3vw,42px),env(safe-area-inset-right))}
 </style>
 <main>
 <header><div><a href="../">△ Delta Engine</a><h1>Ridge</h1></div>
-<nav><button id="sound">Sound off</button><button id="reset">Restart</button><button id="watch">Watch run</button></nav></header>
+<nav aria-label="Game controls"><button id="sound">Sound off</button><button id="reset">Restart</button><button id="watch">Watch run</button></nav></header>
 <section>
 <svg viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
 <circle cx="910" cy="164" r="68" fill="#ffedbd"/>
@@ -28,4 +31,4 @@ footer{margin:22px 0;color:#b8d1d9;font-size:14px}#pad{display:none;justify-cont
 <div id="message" role="status"></div></section>
 <div id="pad"><div id="arrows"><button data-bit="4">↑</button><button data-bit="2">←</button><button data-bit="8">↓</button><button data-bit="1">→</button></div><button data-bit="16" id="jump">Jump</button></div>
 <footer><div><kbd>WASD</kbd> or arrows to move &nbsp; <kbd>Space</kbd> jump &nbsp; <kbd>R</kbd> restart</div><small>Blood · WebAssembly · WebGL 2</small></footer>
-</main><script type="module" src="app.js"></script></html>
+</main><script type="module" src="app.js?v=66"></script></html>
