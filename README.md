@@ -2,7 +2,7 @@
 
 ## [Play Cascade](https://codemushroom.github.io/Delta-Demo/cascade/)
 
-Walk through a mountain valley as Terrayn’s forager. Choose **Explore**, then use **WASD**, **Shift** to run and the mouse to look around. Aim down at nearby soil and **left-click** to dig. Scroll to zoom, **M** toggles audio and **Esc** releases the mouse. Desktop WebGL 2 and WebAssembly required. Refresh to reset the terrain.
+Walk through a mountain valley as Terrayn's forager. Choose **Explore**, then use **WASD**, **Shift** to run and the mouse to look around. Aim down at nearby soil and **left-click** to dig. Scroll to zoom, **M** toggles audio and **Esc** releases the mouse. Desktop WebGL 2 and WebAssembly required. Refresh to reset the terrain.
 
 ## [Play Ridge](https://codemushroom.github.io/Delta-Demo/ridge/)
 
