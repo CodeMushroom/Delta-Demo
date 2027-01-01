@@ -1,5 +1,9 @@
 # Delta Engine demos
 
+## [Play Ridge](https://codemushroom.github.io/Delta-Demo/ridge/)
+
+Jump across five platforms to reach the gold goal. Use WASD or the arrow keys and Space, or try touch controls. Choose **Watch run** for a guided replay and **Sound off** to enable spatial effects. The Blood simulation runs locally in WebAssembly.
+
 ## [Explore Strata](https://codemushroom.github.io/Delta-Demo/strata/)
 
 Rotate three mineral sculptures, zoom in and try **Tile grid** and **Cut camera**. Watch 184 GPU slots serve two procedural 4K materials. This WebGL 2 demo generates tiles on demand. FPS measures the browser on your device.
